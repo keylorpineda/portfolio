@@ -50,7 +50,7 @@ export const es: Copy = {
     },
     headgate: {
       kind: 'Gateway de seguridad para agentes de IA · código abierto',
-      status: 'Pre-alfa · fase de diseño',
+      status: 'En desarrollo',
       line: 'Frena la inyección de prompts en la llamada a la herramienta.',
       desc: 'Un agente de IA lee páginas web, issues y logs, y cualquier cosa que lee puede intentar darle órdenes. Headgate se pone entre el agente y sus herramientas y revisa de dónde vino cada argumento antes de que una acción se ejecute.',
       steps: [

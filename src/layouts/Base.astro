@@ -1,11 +1,6 @@
 ---
-import '@fontsource/instrument-serif/400.css';
-import '@fontsource/instrument-serif/400-italic.css';
-import '@fontsource-variable/inter/wght.css';
-import '@fontsource/jetbrains-mono/400.css';
-import '@fontsource/jetbrains-mono/500.css';
-import '../styles/cinema-base.css';
-import '../styles/cinema-chapter.css';
+import '../styles/take-base.css';
+import '../styles/take-cards.css';
 import '../styles/cinema-closing.css';
 import type { Lang } from '../data/chapters';
 import type { Copy } from '../data/copy-en';
@@ -36,9 +31,11 @@ const path = lang === 'en' ? '/' : '/es/';
     <meta property="og:description" content={t.meta.description} />
     <meta property="og:url" content={SITE.url + path} />
     <meta property="og:image" content={SITE.url + '/films/booth-poster.jpg'} />
+    <link rel="preload" href="/fonts/zodiak-700.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/switzer-400.woff2" as="font" type="font/woff2" crossorigin />
     <meta property="og:locale" content={lang === 'en' ? 'en_US' : 'es_CR'} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#0a0a0c" />
+    <meta name="theme-color" content="#05060a" />
     <meta name="color-scheme" content="dark" />
     <!-- Before paint: mark JS as available, and send a first-time Spanish visitor to /es/. -->
     <script is:inline>

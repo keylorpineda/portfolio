@@ -50,14 +50,6 @@ export const CHAPTERS: Chapter[] = [
     stack: ['Python', 'FastAPI', 'pgvector', 'Angular', 'Cohere', 'Groq', 'Docker'],
   },
   {
-    id: 'headgate',
-    name: 'Headgate',
-    tint: '#2fd3b0',
-    film: film('headgate', '1:35'),
-    main: 'https://github.com/headgate-hq/headgate',
-    stack: ['Go', 'MCP', 'Cedar', 'Kubernetes'],
-  },
-  {
     id: 'sg',
     name: 'SGRH',
     tint: '#4f8cff',
@@ -75,6 +67,14 @@ export const CHAPTERS: Chapter[] = [
     stack: ['Unity', 'C#', 'FastAPI', 'Meta AI'],
   },
   {
+    id: 'sb',
+    name: 'Super Brunca',
+    tint: '#e0533b',
+    stills: [{ src: '/img/projects/sb-1-dark.webp' }],
+    main: 'https://github.com/keylorpineda/SuperBruncaBD',
+    stack: ['Oracle 21c', 'Data Guard', 'RMAN', 'PL/SQL'],
+  },
+  {
     id: 'hc',
     name: 'HealthyCropping',
     tint: '#17b877',
@@ -84,12 +84,12 @@ export const CHAPTERS: Chapter[] = [
     stack: ['React Native', 'Expo', 'TensorFlow Lite', 'Python', 'FastAPI', 'SQLite'],
   },
   {
-    id: 'sb',
-    name: 'Super Brunca',
-    tint: '#e0533b',
-    stills: [{ src: '/img/projects/sb-1-dark.webp' }],
-    main: 'https://github.com/keylorpineda/SuperBruncaBD',
-    stack: ['Oracle 21c', 'Data Guard', 'RMAN', 'PL/SQL'],
+    id: 'headgate',
+    name: 'Headgate',
+    tint: '#2fd3b0',
+    film: film('headgate', '1:35'),
+    main: 'https://github.com/headgate-hq/headgate',
+    stack: ['Go', 'MCP', 'Cedar', 'Kubernetes'],
   },
 ];
 

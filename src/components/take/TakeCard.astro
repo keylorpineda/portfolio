@@ -1,0 +1,59 @@
+---
+import { stillSrc, type Chapter, type Lang } from '../../data/chapters';
+import type { ChapterCopy, Copy } from '../../data/copy-en';
+
+interface Props {
+  chapter: Chapter;
+  copy: ChapterCopy;
+  index: number;
+  lang: Lang;
+  t: Copy;
+}
+const { chapter, copy, index, lang, t } = Astro.props;
+const main = (lang === 'es' && chapter.mainEs) || chapter.main;
+const stills = (chapter.stills ?? []).map((s) => stillSrc(s, lang));
+// Screens alternate sides of the stage; the words take the other side.
+const side = index % 2 === 0 ? 'left' : 'right';
+---
+
+<article
+  class={`take-card take-${side}`}
+  data-name={chapter.name}
+  data-tint={chapter.tint}
+  data-loop={chapter.film?.loop}
+  data-stills={JSON.stringify(stills)}
+  style={`--tint:${chapter.tint};--fit:${chapter.name.length}`}
+  aria-labelledby={`take-${chapter.id}`}
+>
+  <p class="take-status">{copy.status}</p>
+  <h2 id={`take-${chapter.id}`} class="take-name" aria-label={chapter.name}>
+    {[...chapter.name].map((ch, i) => <span style={`--i:${i}`} aria-hidden="true">{ch === ' ' ? ' ' : ch}</span>)}
+  </h2>
+  <p class="take-line">{copy.line}</p>
+  <p class="take-desc">{copy.desc}</p>
+  {copy.role && <p class="take-role">{copy.role}</p>}
+  <dl class="take-nums">
+    {
+      copy.nums.map(([v, l]) => (
+        <div>
+          <dt>{v}</dt>
+          <dd>{l}</dd>
+        </div>
+      ))
+    }
+  </dl>
+  <div class="take-actions">
+    {
+      chapter.film && (
+        <button class="take-btn take-btn-film frame-play" type="button" data-film={chapter.film.src} data-poster={chapter.film.poster} data-title={chapter.name}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+          {t.film.watch} <span class="take-len">{chapter.film.length}</span>
+        </button>
+      )
+    }
+    <a class="take-btn" href={main} target="_blank" rel="noopener">{copy.main}</a>
+    {chapter.code && copy.code && <a class="take-btn take-btn-quiet" href={chapter.code} target="_blank" rel="noopener">{copy.code}</a>}
+  </div>
+  <p class="take-stack">{chapter.stack.join(', ')}</p>
+  {!chapter.film && stills[0] && <img class="take-fallback" src={stills[0]} alt="" loading="lazy" width="1440" height="900" />}
+</article>

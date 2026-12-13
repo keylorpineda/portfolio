@@ -62,7 +62,7 @@ export const en = {
     },
     headgate: {
       kind: 'Security gateway for AI agents · open source',
-      status: 'Pre-alpha · design phase',
+      status: 'In development',
       line: 'Stop prompt injection at the tool call.',
       desc: 'An AI agent reads web pages, issues and logs, and anything it reads can try to give it orders. Headgate sits between the agent and its tools and checks where every argument came from before an action runs.',
       steps: [
