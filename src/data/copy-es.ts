@@ -119,6 +119,9 @@ export const es: Copy = {
   },
   closing: {
     toolsTitle: 'Herramientas',
+    toolsSub: 'Todo lo anterior está hecho con estas, agrupadas por dónde viven.',
+    cats: { front: 'Frontend y móvil', back: 'Backend y datos', ai: 'IA y ML', cloud: 'Cloud y DevOps', quality: 'Calidad' },
+    certsSub: 'Fundamentos de cloud e IA, verificados por las empresas que los emiten.',
     certsTitle: 'Certificaciones',
     verify: 'Verificar',
     certs: [

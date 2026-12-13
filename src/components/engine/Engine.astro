@@ -1,0 +1,65 @@
+---
+import Base from '../../layouts/Base.astro';
+import { CHAPTERS, stillSrc, type Lang } from '../../data/chapters';
+import { TOOLS } from '../../data/content';
+import { en } from '../../data/copy-en';
+import { es } from '../../data/copy-es';
+import { LAYERS } from '../../data/layers';
+import ProjectSection from './ProjectSection.astro';
+import Contact from './Contact.astro';
+import Player from '../cinema/Player.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = lang === 'en' ? en : es;
+const c = t.closing;
+// Everything the 3D scene needs, handed over once as JSON.
+const data = {
+  projects: CHAPTERS.map((ch) => ({ tint: ch.tint, loop: ch.film?.loop, stills: (ch.stills ?? []).map((s) => stillSrc(s, lang)), layers: LAYERS[lang][ch.id] })),
+  tools: TOOLS.map(([logo, name, cat]) => ({ logo, name, cat })),
+  cats: c.cats,
+  certs: c.certs.map(([logo, name, by]) => ({ logo, name, by })),
+};
+const [first, last] = t.opening.name;
+---
+
+<Base lang={lang} t={t}>
+  <a class="skip" href="#contact-title">{t.skip}</a>
+  <header class="bar">
+    <a class="bar-name" href="#top">Keylor Pineda</a>
+    <a class="bar-lang" href={t.lang.href} hreflang={lang === 'en' ? 'es' : 'en'} data-lang={lang === 'en' ? 'es' : 'en'} aria-label={t.lang.label}>{t.lang.other}</a>
+  </header>
+  <canvas class="eng-canvas" aria-hidden="true"></canvas>
+  <div class="eng-labels" aria-hidden="true"></div>
+  <main id="top">
+    <div class="eng-runway">
+      <div class="eng-layer">
+        <section class="eng-sec eng-intro is-on" data-kind="intro" data-weight="1.3" aria-labelledby="me">
+          <h1 id="me" class="eng-me">
+            <span class="eng-me-line">{[...first].map((ch, i) => <span class="ch" style={`--i:${i}`}>{ch}</span>)}</span>
+            <span class="eng-me-line eng-me-soft">{[...last].map((ch, i) => <span class="ch" style={`--i:${i + first.length}`}>{ch}</span>)}</span>
+          </h1>
+          <p class="eng-hello">{t.opening.line}</p>
+          <p class="eng-desc">{t.opening.lede}</p>
+          <p class="eng-hint">{t.opening.scroll}</p>
+        </section>
+        {CHAPTERS.map((ch) => <ProjectSection chapter={ch} copy={t.chapters[ch.id]} lang={lang} t={t} />)}
+        <section class="eng-sec eng-plain" data-kind="tools" data-weight="2" aria-labelledby="tools-title">
+          <h2 id="tools-title" class="eng-title">{c.toolsTitle}</h2>
+          <p class="eng-desc">{c.toolsSub}</p>
+          <ul class="eng-list">{TOOLS.map(([, name]) => <li>{name}</li>)}</ul>
+        </section>
+        <section class="eng-sec eng-plain" data-kind="certs" data-weight="1.6" aria-labelledby="certs-title">
+          <h2 id="certs-title" class="eng-title">{c.certsTitle}</h2>
+          <p class="eng-desc">{c.certsSub}</p>
+          <ul class="eng-list eng-certs">{c.certs.map(([, name, by]) => <li><strong>{name}</strong> {by}</li>)}</ul>
+        </section>
+      </div>
+    </div>
+    <Contact t={t} />
+  </main>
+  <Player label={t.film.close} />
+  <script type="application/json" id="engine-data" set:html={JSON.stringify(data)} />
+</Base>

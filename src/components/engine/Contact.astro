@@ -1,0 +1,31 @@
+---
+import { SITE } from '../../data/content';
+import type { Copy } from '../../data/copy-en';
+
+interface Props {
+  t: Copy;
+}
+const { t } = Astro.props;
+const c = t.closing;
+---
+
+<section class="contact" aria-labelledby="contact-title">
+  <h2 id="contact-title" class="contact-title">
+    <span>{c.title[0]}</span>
+    <span class="contact-soft">{c.title[1]}</span>
+  </h2>
+  <p class="contact-sub">{c.sub}</p>
+  <div class="contact-actions">
+    <a class="btn btn-solid btn-big" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+    <button class="btn btn-ghost" type="button" data-copy={SITE.email} data-copied={c.copied}>{c.copy}</button>
+  </div>
+  <ul class="contact-links">
+    <li><a href={SITE.github} target="_blank" rel="noopener">GitHub</a></li>
+    <li><a href={SITE.linkedin} target="_blank" rel="noopener">LinkedIn</a></li>
+    <li><a href={SITE.certs} target="_blank" rel="noopener">{c.verify}</a></li>
+  </ul>
+  <footer class="footer">
+    <p>{c.footer}</p>
+    <a href="#top">{c.top}</a>
+  </footer>
+</section>

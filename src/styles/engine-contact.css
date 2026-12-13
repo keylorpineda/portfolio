@@ -1,0 +1,104 @@
+/* The ending scrolls up over the studio like end credits, and the film player. */
+.contact {
+  position: relative;
+  z-index: 20;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 120px var(--pad) 40px;
+  background: linear-gradient(transparent, var(--bg) 160px);
+}
+.contact-title {
+  font: 800 clamp(56px, 8.4vw, 140px) / 0.92 var(--display);
+  letter-spacing: -0.04em;
+}
+.contact-title span {
+  display: block;
+}
+.contact-soft {
+  color: var(--muted);
+}
+.contact-sub {
+  max-width: 52ch;
+  margin-top: 24px;
+  color: var(--muted);
+}
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 30px;
+}
+.btn-big {
+  min-height: 58px;
+  padding: 0 28px;
+  font-size: 17px;
+}
+.contact-links {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+  margin: 26px 0 0;
+  padding: 0;
+  font-size: 15px;
+}
+.contact-links a {
+  color: var(--muted);
+  text-underline-offset: 4px;
+}
+.contact-links a:hover {
+  color: var(--ink);
+}
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 70px;
+  font-size: 14px;
+  color: var(--faint);
+}
+
+.player {
+  width: min(94vw, calc(90svh * 16 / 9));
+  max-width: none;
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  background: #000;
+  overflow: visible;
+}
+.player::backdrop {
+  background: rgba(4, 5, 8, 0.88);
+  backdrop-filter: blur(8px);
+}
+.player-video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 16px;
+  background: #000;
+}
+.player-close {
+  position: absolute;
+  top: -52px;
+  right: 0;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+.player-close svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}

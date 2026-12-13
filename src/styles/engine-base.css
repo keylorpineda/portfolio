@@ -1,22 +1,21 @@
-/* One take down a night stage. The only colour comes from the screens themselves; the page
-   stays blue-black and cool white so each project's light reads as its own. */
+/* A dark studio with one glass object in it. Colour comes only from each project's light;
+   the page itself stays graphite and cool white. Cabinet Grotesk for names, Switzer to read. */
 @font-face {
-  font-family: 'Zodiak';
-  src: url('/fonts/zodiak-700.woff2') format('woff2');
+  font-family: 'Cabinet Grotesk';
+  src: url('/fonts/cabinet-grotesk-800.woff2') format('woff2');
+  font-weight: 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Cabinet Grotesk';
+  src: url('/fonts/cabinet-grotesk-700.woff2') format('woff2');
   font-weight: 700;
   font-display: swap;
 }
 @font-face {
-  font-family: 'Zodiak';
-  src: url('/fonts/zodiak-400.woff2') format('woff2');
-  font-weight: 400;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Zodiak';
-  src: url('/fonts/zodiak-400i.woff2') format('woff2');
-  font-weight: 400;
-  font-style: italic;
+  font-family: 'Cabinet Grotesk';
+  src: url('/fonts/cabinet-grotesk-500.woff2') format('woff2');
+  font-weight: 500;
   font-display: swap;
 }
 @font-face {
@@ -39,16 +38,15 @@
 }
 
 :root {
-  --bg: #05060a;
+  --bg: #0a0d14;
   --bg2: #0d0f16;
   --ink: #eef0f6;
   --muted: #9097a8;
   --faint: #5d6374;
   --line: rgba(238, 240, 246, 0.14);
   --accent: #eef0f6;
-  --serif: 'Zodiak', Georgia, serif;
+  --display: 'Cabinet Grotesk', system-ui, sans-serif;
   --sans: 'Switzer', system-ui, sans-serif;
-  --mono: 'Switzer', system-ui, sans-serif;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --pad: clamp(20px, 5vw, 72px);
   color-scheme: dark;
@@ -119,7 +117,8 @@ p {
   text-decoration: none;
 }
 .bar-name {
-  font: 700 20px/1 var(--serif);
+  font: 800 20px/1 var(--display);
+  letter-spacing: -0.01em;
 }
 .bar-lang {
   font: 500 14px/1 var(--sans);
@@ -130,8 +129,7 @@ p {
 }
 
 /* Buttons shared with the closing section. */
-.btn,
-.take-btn {
+.btn {
   display: inline-flex;
   align-items: center;
   gap: 10px;
@@ -146,8 +144,7 @@ p {
   cursor: pointer;
   transition: background 0.3s, border-color 0.3s, color 0.3s;
 }
-.btn svg,
-.take-btn svg {
+.btn svg {
   width: 14px;
   height: 14px;
   fill: currentColor;
@@ -157,96 +154,17 @@ p {
   color: var(--bg);
   border-color: var(--ink);
 }
-.btn-ghost:hover,
-.take-btn:hover {
+.btn-quiet {
+  border-color: transparent;
+  color: var(--muted);
+}
+.btn-ghost:hover {
   border-color: var(--ink);
 }
 .link {
   font: 500 14px/1 var(--sans);
   color: var(--muted);
   text-underline-offset: 4px;
-}
-
-/* The film set itself: a fixed canvas behind a tall runway that the scroll travels. */
-.take-canvas {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  display: none;
-}
-.take-ready .take-canvas {
-  display: block;
-}
-.take-runway {
-  position: relative;
-}
-.take-ready .take-layer {
-  position: fixed;
-  inset: 0;
-  z-index: 10;
-  pointer-events: none;
-}
-
-.take-intro {
-  padding: 140px var(--pad) 80px;
-}
-.take-ready .take-intro {
-  position: absolute;
-  left: var(--pad);
-  bottom: clamp(40px, 9vh, 90px);
-  padding: 0;
-  max-width: 520px;
-  transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
-}
-.take-ready .take-intro:not(.is-on) {
-  opacity: 0;
-  transform: translateY(20px);
-}
-.take-ready .take-me {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-}
-.take-me {
-  font: 700 clamp(64px, 12vw, 160px) / 0.9 var(--serif);
-}
-.take-hello {
-  font: italic 400 clamp(26px, 3vw, 38px) / 1.15 var(--serif);
-}
-.take-lede {
-  margin-top: 14px;
-  color: var(--muted);
-}
-.take-hint {
-  margin-top: 22px;
-  font-size: 14px;
-  color: var(--faint);
-}
-.take-ready .take-hint::after {
-  content: '';
-  display: block;
-  width: 1px;
-  height: 44px;
-  margin-top: 12px;
-  background: linear-gradient(var(--ink), transparent);
-  animation: hint 2.2s var(--ease) infinite;
-  transform-origin: top;
-}
-@keyframes hint {
-  0% {
-    transform: scaleY(0);
-  }
-  60% {
-    transform: scaleY(1);
-    opacity: 1;
-  }
-  100% {
-    transform: scaleY(1);
-    opacity: 0;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -259,8 +177,4 @@ p {
 }
 
 /* The closing scrolls up over the stage like end credits. */
-.closing {
-  position: relative;
-  z-index: 20;
-  background: var(--bg);
-}
+

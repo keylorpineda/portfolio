@@ -131,6 +131,9 @@ export const en = {
   } satisfies Record<ChapterId, ChapterCopy>,
   closing: {
     toolsTitle: 'Toolbox',
+    toolsSub: 'Everything above was built with these, grouped by where they live.',
+    cats: { front: 'Frontend & mobile', back: 'Backend & data', ai: 'AI & ML', cloud: 'Cloud & DevOps', quality: 'Quality' } as Record<string, string>,
+    certsSub: 'Cloud and AI fundamentals, verified by the companies that issue them.',
     certsTitle: 'Certifications',
     verify: 'Verify',
     certs: [

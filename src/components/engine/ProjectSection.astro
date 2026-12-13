@@ -1,0 +1,46 @@
+---
+import type { Chapter, Lang } from '../../data/chapters';
+import type { ChapterCopy, Copy } from '../../data/copy-en';
+
+interface Props {
+  chapter: Chapter;
+  copy: ChapterCopy;
+  lang: Lang;
+  t: Copy;
+}
+const { chapter, copy, lang, t } = Astro.props;
+const main = (lang === 'es' && chapter.mainEs) || chapter.main;
+---
+
+<section class="eng-sec eng-project" data-kind="project" data-weight="2.4" style={`--tint:${chapter.tint};--fit:${chapter.name.length}`} aria-labelledby={`p-${chapter.id}`}>
+  <p class="eng-status">{copy.status}</p>
+  <h2 id={`p-${chapter.id}`} class="eng-name" aria-label={chapter.name}>
+    {[...chapter.name].map((ch, i) => <span class="ch" style={`--i:${i}`} aria-hidden="true">{ch === ' ' ? ' ' : ch}</span>)}
+  </h2>
+  <p class="eng-line">{copy.line}</p>
+  <p class="eng-desc">{copy.desc}</p>
+  {copy.role && <p class="eng-role">{copy.role}</p>}
+  <dl class="eng-nums">
+    {
+      copy.nums.map(([v, l]) => (
+        <div>
+          <dt>{v}</dt>
+          <dd>{l}</dd>
+        </div>
+      ))
+    }
+  </dl>
+  <div class="eng-actions">
+    {
+      chapter.film && (
+        <button class="btn btn-solid frame-play" type="button" data-film={chapter.film.src} data-poster={chapter.film.poster} data-title={chapter.name}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+          {t.film.watch}
+          <span class="eng-len">{chapter.film.length}</span>
+        </button>
+      )
+    }
+    <a class="btn btn-ghost" href={main} target="_blank" rel="noopener">{copy.main}</a>
+    {chapter.code && copy.code && <a class="btn btn-quiet" href={chapter.code} target="_blank" rel="noopener">{copy.code}</a>}
+  </div>
+</section>

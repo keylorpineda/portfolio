@@ -1,0 +1,73 @@
+/* Notes pinned to the glass: what happens at each layer, and the toolbox column heads. */
+.layer-label {
+  width: 0;
+  height: 0;
+}
+.layer-box {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 196px;
+  padding: 10px 12px 11px 16px;
+  border-left: 1px solid rgba(238, 240, 246, 0.25);
+  transform: translate(14px, -50%);
+  opacity: 0;
+  transition: opacity 0.6s var(--ease), transform 0.6s var(--ease), border-color 0.4s;
+}
+.layer-box::before {
+  content: '';
+  position: absolute;
+  left: -15px;
+  top: 50%;
+  width: 14px;
+  height: 1px;
+  background: rgba(238, 240, 246, 0.35);
+}
+.is-on > .layer-box {
+  opacity: 0.5;
+  transform: translate(0, -50%);
+}
+.is-now > .layer-box {
+  opacity: 1;
+  border-color: var(--ink);
+}
+.layer-name {
+  display: block;
+  font: 700 16px/1.2 var(--display);
+  color: var(--ink);
+}
+.layer-tech {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.layer-text {
+  display: block;
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: rgba(238, 240, 246, 0.85);
+}
+
+.tool-head {
+  font: 700 14px/1.2 var(--display);
+  color: var(--ink);
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
+}
+.tool-head.is-on {
+  opacity: 0.9;
+  transform: none;
+}
+
+@media (max-width: 820px) {
+  .layer-box {
+    display: none;
+  }
+  .tool-head {
+    display: none;
+  }
+}

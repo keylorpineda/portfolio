@@ -1,7 +1,8 @@
 ---
-import '../styles/take-base.css';
-import '../styles/take-cards.css';
-import '../styles/cinema-closing.css';
+import '../styles/engine-base.css';
+import '../styles/engine-sections.css';
+import '../styles/engine-labels.css';
+import '../styles/engine-contact.css';
 import type { Lang } from '../data/chapters';
 import type { Copy } from '../data/copy-en';
 import { SITE } from '../data/content';
@@ -31,11 +32,11 @@ const path = lang === 'en' ? '/' : '/es/';
     <meta property="og:description" content={t.meta.description} />
     <meta property="og:url" content={SITE.url + path} />
     <meta property="og:image" content={SITE.url + '/films/booth-poster.jpg'} />
-    <link rel="preload" href="/fonts/zodiak-700.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/cabinet-grotesk-800.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/switzer-400.woff2" as="font" type="font/woff2" crossorigin />
     <meta property="og:locale" content={lang === 'en' ? 'en_US' : 'es_CR'} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#05060a" />
+    <meta name="theme-color" content="#0a0d14" />
     <meta name="color-scheme" content="dark" />
     <!-- Before paint: mark JS as available, and send a first-time Spanish visitor to /es/. -->
     <script is:inline>
