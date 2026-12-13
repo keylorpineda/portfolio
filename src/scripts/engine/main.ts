@@ -5,6 +5,7 @@ import { makeConsole } from './console';
 import { makeDirector, type ProjectData } from './director';
 import { makePacket } from './packet';
 import { makeStage } from './stage';
+import { makeStudio } from './studio';
 import { makeTimeline } from './timeline';
 import { makeTools, type Tool } from './tools';
 
@@ -34,9 +35,10 @@ export async function startEngine(): Promise<void> {
   const packet = makePacket(console3d.spin);
   const tools = makeTools(data.tools, data.cats, rich);
   const certs = makeCerts(data.certs, rich);
-  stage.scene.add(console3d.root, tools.root, certs.root);
+  const studio = makeStudio();
+  stage.scene.add(studio.root, console3d.root, tools.root, certs.root);
   const timeline = makeTimeline(runway, sections);
-  const direct = makeDirector({ console: console3d, packet, tools, certs, scene: stage.scene }, data.projects, sections);
+  const direct = makeDirector({ console: console3d, packet, tools, certs, studio, scene: stage.scene }, data.projects, sections);
   // Start every section hidden so the first one plays its entrance once the scene is live.
   sections.forEach((s) => s.classList.remove('is-on'));
   document.documentElement.classList.add('engine-ready');

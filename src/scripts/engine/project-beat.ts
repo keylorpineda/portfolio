@@ -39,5 +39,8 @@ export function playProject(c: Console, packet: Packet, now: ProjectView, before
     c.setGlow(i, Math.exp(-dist * dist));
     el.classList.toggle('is-on', t > stopAt(i) - 0.03);
     el.classList.toggle('is-now', Math.abs(dist) < 1.2);
+    const thing = c.slabs[i].thing.el;
+    thing.classList.toggle('is-on', t > stopAt(i) - 0.01);
+    thing.classList.toggle('is-now', Math.abs(dist) < 1.2);
   });
 }

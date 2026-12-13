@@ -51,6 +51,14 @@ function label(): { obj: CSS2DObject; el: HTMLDivElement } {
   return { obj, el };
 }
 
+/** The concrete thing a layer is holding, floating just above the slab. */
+function artifact(): { obj: CSS2DObject; el: HTMLDivElement } {
+  const el = document.createElement('div');
+  el.className = 'artifact';
+  el.innerHTML = '<div class="artifact-chip"></div>';
+  return { obj: new CSS2DObject(el), el };
+}
+
 export function makeConsole(rich: boolean) {
   const root = new Group();
   const spin = new Group();
@@ -62,9 +70,11 @@ export function makeConsole(rich: boolean) {
     const edges = new LineSegments(new EdgesGeometry(geo, 30), edgeMat.clone());
     const tag = label();
     tag.obj.position.set(W / 2 + 0.25, 0, D / 2);
-    mesh.add(edges, tag.obj);
+    const thing = artifact();
+    thing.obj.position.set(0, H / 2 + 0.34, D / 2 - 0.3);
+    mesh.add(edges, tag.obj, thing.obj);
     spin.add(mesh);
-    return { mesh, edges, tag };
+    return { mesh, edges, tag, thing };
   });
 
   // Slightly dimmed so the screen glows without blowing out under the bloom.
@@ -92,7 +102,7 @@ export function makeConsole(rich: boolean) {
       openness = open;
       slabs.forEach((s, i) => s.mesh.position.set(0, slabY(i, open), 0));
       screen.position.set(0, slabY(0, open) + 1.55 + open * 0.15, -0.2);
-      shadow.position.y = slabY(SLABS - 1, open) - 1.1;
+      shadow.position.y = -3.88;
     },
     setTint(c: Color) {
       tint.copy(c);

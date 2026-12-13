@@ -5,6 +5,7 @@ import { TOOLS } from '../../data/content';
 import { en } from '../../data/copy-en';
 import { es } from '../../data/copy-es';
 import { LAYERS } from '../../data/layers';
+import { ARTIFACTS, LOG } from '../../data/artifacts';
 import ProjectSection from './ProjectSection.astro';
 import Contact from './Contact.astro';
 import Player from '../cinema/Player.astro';
@@ -17,7 +18,7 @@ const t = lang === 'en' ? en : es;
 const c = t.closing;
 // Everything the 3D scene needs, handed over once as JSON.
 const data = {
-  projects: CHAPTERS.map((ch) => ({ tint: ch.tint, loop: ch.film?.loop, stills: (ch.stills ?? []).map((s) => stillSrc(s, lang)), layers: LAYERS[lang][ch.id] })),
+  projects: CHAPTERS.map((ch) => ({ tint: ch.tint, loop: ch.film?.loop, stills: (ch.stills ?? []).map((s) => stillSrc(s, lang)), layers: LAYERS[lang][ch.id], artifacts: ARTIFACTS[lang][ch.id] })),
   tools: TOOLS.map(([logo, name, cat]) => ({ logo, name, cat })),
   cats: c.cats,
   certs: c.certs.map(([logo, name, by]) => ({ logo, name, by })),
@@ -43,6 +44,9 @@ const [first, last] = t.opening.name;
           </h1>
           <p class="eng-hello">{t.opening.line}</p>
           <p class="eng-desc">{t.opening.lede}</p>
+          <ol class="eng-log" aria-hidden="true">
+            {LOG[lang].map(([who, what]) => <li><span class="eng-log-who">{who}</span><span class="eng-log-what">{what}</span></li>)}
+          </ol>
           <p class="eng-hint">{t.opening.scroll}</p>
         </section>
         {CHAPTERS.map((ch) => <ProjectSection chapter={ch} copy={t.chapters[ch.id]} lang={lang} t={t} />)}
