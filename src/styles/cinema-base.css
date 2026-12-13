@@ -1,0 +1,298 @@
+/* The reel: a dark theatre where each project plays. Instrument Serif for names, Inter for
+   reading, JetBrains Mono for numbers and labels. One warm accent, used for labels only. */
+:root {
+  --bg: #0a0a0c;
+  --bg2: #131316;
+  --ink: #f4f2ec;
+  --muted: #a3a097;
+  --faint: #6f6d67;
+  --line: rgba(244, 242, 236, 0.12);
+  --accent: #ff7a45;
+  --serif: 'Instrument Serif', Georgia, serif;
+  --sans: 'Inter Variable', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --pad: clamp(20px, 5vw, 72px);
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 17px/1.6 var(--sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+img,
+video {
+  display: block;
+  max-width: 100%;
+}
+a {
+  color: inherit;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+em {
+  font-style: italic;
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.skip {
+  position: fixed;
+  left: 16px;
+  top: -60px;
+  z-index: 60;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--bg);
+  text-decoration: none;
+}
+.skip:focus {
+  top: 16px;
+}
+
+/* Top bar: just the name and the other language. */
+.bar {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 40;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px var(--pad);
+  pointer-events: none;
+  mix-blend-mode: difference;
+}
+.bar a {
+  pointer-events: auto;
+  text-decoration: none;
+  color: #fff;
+}
+.bar-name {
+  font: 400 22px/1 var(--serif);
+}
+.bar-lang {
+  font: 500 13px/1 var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  font: 500 15px/1 var(--sans);
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.3s var(--ease), background 0.3s, border-color 0.3s;
+}
+.btn svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+.btn-solid {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+.btn-solid svg path[d^='M8 5'] {
+  fill: currentColor;
+  stroke: none;
+}
+.btn-ghost {
+  background: transparent;
+  color: var(--ink);
+}
+.btn:hover {
+  transform: translateY(-2px);
+}
+.btn-ghost:hover {
+  border-color: var(--ink);
+}
+.link {
+  font: 500 14px/1 var(--mono);
+  color: var(--muted);
+  text-underline-offset: 4px;
+}
+
+.eyebrow {
+  font: 500 13px/1.4 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* Opening: the films play behind the name from the first second. */
+.opening {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  align-items: end;
+  padding: 120px var(--pad) clamp(48px, 9vh, 96px);
+  overflow: hidden;
+}
+.opening-reel {
+  position: absolute;
+  inset: 0;
+}
+.opening-clip {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.06);
+  transition: opacity 1.4s ease, transform 6s linear;
+}
+.opening-clip.is-on {
+  opacity: 0.55;
+  transform: scale(1);
+}
+.opening-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--bg) 8%, rgba(10, 10, 12, 0.55) 55%, rgba(10, 10, 12, 0.2)),
+    linear-gradient(0deg, var(--bg) 2%, transparent 40%);
+}
+.opening-text {
+  position: relative;
+  max-width: 980px;
+}
+.opening-name {
+  margin: 18px 0 10px;
+  font: 400 clamp(76px, 15vw, 220px) / 0.86 var(--serif);
+  letter-spacing: -0.02em;
+}
+.opening-name span {
+  display: block;
+}
+.opening-name em {
+  color: var(--muted);
+}
+.opening-line {
+  font: 400 clamp(26px, 3.4vw, 44px) / 1.15 var(--serif);
+  font-style: italic;
+}
+.opening-lede {
+  max-width: 560px;
+  margin-top: 18px;
+  color: var(--muted);
+}
+.opening-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+/* Chapter index: a quiet list on the left that marks where you are. */
+.index {
+  position: fixed;
+  left: calc(var(--pad) - 6px);
+  top: 50%;
+  z-index: 30;
+  transform: translateY(-50%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s;
+}
+.index.is-shown {
+  opacity: 1;
+  pointer-events: auto;
+}
+.index ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+.index a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 6px;
+  text-decoration: none;
+  color: var(--faint);
+  font: 500 12px/1 var(--mono);
+}
+.index-name {
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: opacity 0.3s, transform 0.3s var(--ease);
+  white-space: nowrap;
+}
+.index a:hover .index-name {
+  opacity: 1;
+  transform: none;
+}
+.index-name {
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--bg2);
+}
+.index a[aria-current] {
+  color: var(--tint);
+}
+.index a[aria-current] .index-n::before {
+  content: '';
+  display: inline-block;
+  width: 14px;
+  height: 1px;
+  margin-right: 6px;
+  vertical-align: middle;
+  background: currentColor;
+}
+
+/* Wide screens keep a lane for the index so it never sits on a frame. */
+@media (min-width: 1101px) {
+  .chapter,
+  .closing {
+    padding-left: max(var(--pad), 150px);
+    padding-right: max(var(--pad), 150px);
+  }
+}
+@media (max-width: 1100px) {
+  .index {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

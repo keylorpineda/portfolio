@@ -1,0 +1,13 @@
+---
+interface Props {
+  label: string;
+}
+const { label } = Astro.props;
+---
+
+<dialog class="player" aria-label="Film">
+  <button class="player-close" type="button" aria-label={label} data-close>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+  </button>
+  <video class="player-video" controls playsinline preload="none"></video>
+</dialog>

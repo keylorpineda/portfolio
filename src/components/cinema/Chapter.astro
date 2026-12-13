@@ -1,0 +1,28 @@
+---
+import type { Chapter as ChapterData, Lang } from '../../data/chapters';
+import type { Copy } from '../../data/copy-en';
+import Frame from './Frame.astro';
+import Details from './Details.astro';
+
+interface Props {
+  chapter: ChapterData;
+  n: number;
+  lang: Lang;
+  t: Copy;
+}
+const { chapter, n, lang, t } = Astro.props;
+const copy = t.chapters[chapter.id];
+const num = String(n).padStart(2, '0');
+---
+
+<section class="chapter" id={`ch-${n}`} data-chapter={n} style={`--tint:${chapter.tint}`} aria-labelledby={`ch-${n}-title`}>
+  <div class="scene">
+    <Frame chapter={chapter} lang={lang} line={copy.line} watch={t.film.watch} />
+    <div class="scene-title">
+      <p class="scene-kicker"><span class="scene-n">{num}</span>{copy.kind}</p>
+      <h2 id={`ch-${n}-title`} class="scene-name">{chapter.name}</h2>
+      <p class="scene-line">{copy.line}</p>
+    </div>
+  </div>
+  <Details chapter={chapter} copy={copy} lang={lang} t={t} />
+</section>

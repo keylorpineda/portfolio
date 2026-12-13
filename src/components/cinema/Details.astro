@@ -1,0 +1,55 @@
+---
+import type { Chapter, Lang } from '../../data/chapters';
+import type { ChapterCopy, Copy } from '../../data/copy-en';
+
+interface Props {
+  chapter: Chapter;
+  copy: ChapterCopy;
+  lang: Lang;
+  t: Copy;
+}
+const { chapter, copy, lang, t } = Astro.props;
+const main = (lang === 'es' && chapter.mainEs) || chapter.main;
+---
+
+<div class="details">
+  <div class="details-lead">
+    <p class="details-status">{copy.status}</p>
+    <p class="details-desc">{copy.desc}</p>
+    {copy.role && <p class="details-role">{copy.role}</p>}
+    <div class="details-links">
+      <a class="btn btn-solid" href={main} target="_blank" rel="noopener">
+        {copy.main}
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
+      </a>
+      {
+        chapter.code && copy.code && (
+          <a class="btn btn-ghost" href={chapter.code} target="_blank" rel="noopener">
+            {copy.code}
+          </a>
+        )
+      }
+    </div>
+  </div>
+  <ol class="details-steps">
+    {
+      copy.steps.map(([title, text]) => (
+        <li>
+          <h3>{title}</h3>
+          <p>{text}</p>
+        </li>
+      ))
+    }
+  </ol>
+  <dl class="details-nums">
+    {
+      copy.nums.map(([value, label]) => (
+        <div>
+          <dt>{value}</dt>
+          <dd>{label}</dd>
+        </div>
+      ))
+    }
+  </dl>
+  <p class="details-stack"><span>{t.chapter.stack}</span>{chapter.stack.join(' · ')}</p>
+</div>
