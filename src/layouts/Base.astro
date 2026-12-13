@@ -1,15 +1,9 @@
 ---
-import '@fontsource/instrument-serif/400.css';
-import '@fontsource/instrument-serif/400-italic.css';
-import '@fontsource-variable/inter/wght.css';
-import '@fontsource/jetbrains-mono/400.css';
-import '@fontsource/jetbrains-mono/500.css';
-import '../styles/cinema-base.css';
-import '../styles/cinema-chapter.css';
-import '../styles/cinema-closing.css';
-import type { Lang } from '../data/chapters';
-import type { Copy } from '../data/copy-en';
-import { SITE } from '../data/content';
+import '@fontsource-variable/archivo/wdth.css';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/500.css';
+import '../styles/sheet.css';
+import { SITE, type Copy, type Lang } from '../data/content';
 
 interface Props {
   lang: Lang;
@@ -35,20 +29,40 @@ const path = lang === 'en' ? '/' : '/es/';
     <meta property="og:title" content={t.meta.title} />
     <meta property="og:description" content={t.meta.description} />
     <meta property="og:url" content={SITE.url + path} />
-    <meta property="og:image" content={SITE.url + '/films/booth-poster.jpg'} />
     <meta property="og:locale" content={lang === 'en' ? 'en_US' : 'es_CR'} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#0a0a0c" />
-    <meta name="color-scheme" content="dark" />
-    <!-- Before paint: mark JS as available, and send a first-time Spanish visitor to /es/. -->
+    <meta name="theme-color" content="#ecebe5" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#101112" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="light dark" />
+    <!-- Runs before paint: no theme flash, and a first-time Spanish visitor lands on /es/. -->
     <script is:inline>
       (function () {
-        document.documentElement.classList.add('js');
-        var saved = null;
+        var d = document.documentElement;
+        d.classList.add('js');
+        var get = function (k) {
+          try {
+            return localStorage.getItem(k);
+          } catch (e) {
+            return null;
+          }
+        };
+        var theme = get('theme');
+        if (theme !== 'light' && theme !== 'dark') {
+          theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        d.dataset.theme = theme;
+        d.classList.add('is-ready');
+        // The plotted opening plays once per session, and never with reduced motion.
+        var seen = null;
         try {
-          saved = localStorage.getItem('lang');
-        } catch (e) {}
-        if (!saved && location.pathname === '/' && /^es\b/i.test(navigator.language || '')) {
+          // ?plot replays it on demand.
+          seen = /[?&]plot\b/.test(location.search) ? null : sessionStorage.getItem('plotted');
+          sessionStorage.setItem('plotted', '1');
+        } catch (e) {
+          seen = '1';
+        }
+        if (seen || matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('no-plot');
+        if (!get('lang') && location.pathname === '/' && /^es\b/i.test(navigator.language || '')) {
           location.replace('/es/' + location.hash);
         }
       })();
@@ -57,7 +71,7 @@ const path = lang === 'en' ? '/' : '/es/';
   <body>
     <slot />
     <script>
-      import '../scripts/cinema';
+      import '../scripts/app.ts';
     </script>
   </body>
 </html>
